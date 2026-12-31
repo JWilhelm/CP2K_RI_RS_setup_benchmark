@@ -1,4 +1,4 @@
-"""Run time per routine before and after each pull request, read from the timing reports in scaling/*/*.out (slowest process)."""
+"""Run time per routine before and after the pull request, read from the timing reports in scaling/*/*.out (slowest process)."""
 import re
 import matplotlib
 matplotlib.use("Agg")
@@ -39,7 +39,5 @@ def draw(file, before, after, rows, height):
     fig.savefig(file, dpi=200)
 
 
-draw("ri_rs_setup_scaling.png", "before", "after_1",
-     [("Total", "CP2K"), ("Fit: $d_{lP}$, slowest process", "compute_d_lp"), ("Inverse of the RI metric", "compute_M_pq_inv"), ("Sums over all processes", "mp_sum_dm")], 4.8)
-draw("ri_rs_fit_scaling.png", "after_1", "after_2",
-     [("Total", "CP2K"), ("Fit of $Z_{lP}$", "fit_Z_lP_on_all_grid_points"), ("Sums over all processes", "mp_sum_dm")], 4.2)
+draw("ri_rs_setup_scaling.png", "before", "after_2",
+     [("Whole calculation", "CP2K"), ("Inverse of the RI metric", "compute_M_pq_inv"), ("Fit of $Z_{lP}$", "fit_Z_lP_on_all_grid_points"), ("Sums over all processes", "mp_sum_dm")], 4.8)
